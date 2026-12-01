@@ -1,7 +1,10 @@
 "use server";
 
 import { checkBotId } from "botid/server";
-import { sendTryoutConfirmation } from "@/lib/email/send";
+import {
+  sendTryoutConfirmation,
+  sendTryoutRegistrationInfo,
+} from "@/lib/email/send";
 import { createLogger } from "@/lib/logger";
 import { upsertTryout, type TryoutInput } from "@/lib/monday-tryouts";
 import {
@@ -91,6 +94,14 @@ export async function saveTryout(
         });
       } catch (err) {
         log.error("tryout confirmation failed", { rowId, err });
+      }
+      try {
+        await sendTryoutRegistrationInfo(
+          input.parent.email,
+          `${input.parent.firstName} ${input.parent.lastName}`.trim(),
+        );
+      } catch (err) {
+        log.error("tryout registration info failed", { rowId, err });
       }
       log.info("tryout signup", { rowId, gender: input.player.gender });
     }

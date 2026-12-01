@@ -11,6 +11,7 @@ import {
   parentThankYouEmail,
   tryoutCoachEmail,
   tryoutParentEmail,
+  tryoutRegistrationInfoEmail,
   type CoachEmailData,
   type ParentEmailData,
   type TryoutCoachEmailData,
@@ -78,6 +79,12 @@ export function sendTryoutConfirmation(
   data: TryoutParentEmailData,
 ) {
   const { subject, html } = tryoutParentEmail(data);
+  return sendEmail({ to, subject, html, replyTo: TRYOUTS_REPLY_TO });
+}
+
+/** Hector's registration information, separate from the confirmation. */
+export function sendTryoutRegistrationInfo(to: string, parentName?: string) {
+  const { subject, html } = tryoutRegistrationInfoEmail({ parentName });
   return sendEmail({ to, subject, html, replyTo: TRYOUTS_REPLY_TO });
 }
 

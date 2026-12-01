@@ -5,7 +5,7 @@
 
 import { siteConfig } from "@/lib/site-config";
 
-import { BRAND, emailShell, esc, FONT, infoRow } from "./shell";
+import { BRAND, emailButton, emailShell, esc, FONT, infoRow } from "./shell";
 
 /** "+1-619-500-3620" as "(619) 500-3620". */
 const phoneText = (e164: string) =>
@@ -178,6 +178,84 @@ export function tryoutParentEmail(data: TryoutParentEmailData): RenderedEmail {
     subject: `${data.playerFirstName} is signed up for CVFC tryouts`,
     html: emailShell({
       previewText: `${data.player} ${data.ageGroup} tryouts. Here are the details.`,
+      bodyHtml: body,
+      reason: "signed up for tryouts",
+    }),
+  };
+}
+
+/** Where families finish tryout registration. */
+export const PLAYMETRICS_TRYOUTS_URL = "";
+
+/** A small email table: a header row, then one row per entry. */
+function grid(head: string[], rows: string[][]): string {
+  const cell = (v: string, th = false) =>
+    `<td style="padding:8px 10px;font-family:${FONT};font-size:14px;${th ? `background:${BRAND.midnight};color:#ffffff;font-weight:bold;` : `color:${BRAND.midnight};border-bottom:1px solid #ece8da;`}">${esc(v)}</td>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;border-collapse:collapse;">
+          <tr>${head.map((h) => cell(h, true)).join("")}</tr>
+          ${rows.map((r) => `<tr>${r.map((v) => cell(v)).join("")}</tr>`).join("")}
+        </table>`;
+}
+
+function subhead(text: string): string {
+  return `<h2 style="margin:20px 0 8px;font-family:${FONT};font-size:17px;color:${BRAND.midnight};">${esc(text)}</h2>`;
+}
+
+/** Hector's registration information (Dec 1, 2026): sent after the signup
+ *  confirmation, and once to every family already on the board. */
+export function tryoutRegistrationInfoEmail(data: {
+  parentName?: string;
+}): RenderedEmail {
+  const contact = esc(siteConfig.contact.email);
+  const link = `<a href="mailto:${contact}" style="color:${BRAND.gold};font-weight:bold;">${contact}</a>`;
+  const body = `
+        ${heading("Chula Vista FC Youth Tryouts 2027")}
+        ${p(`<strong>U06–U09 | Boys &amp; Girls | Registration Information</strong>`)}
+        ${data.parentName ? p(`Hi ${esc(data.parentName)},`) : ""}
+        ${p("Thank you for starting your registration for Chula Vista FC Tryouts. Please finish your registration now so check-in on tryout day goes faster.")}
+        ${emailButton(PLAYMETRICS_TRYOUTS_URL, "Complete registration (PlayMetrics)")}
+        ${subhead("Location")}
+        ${p(`<strong>Victory Christian Academy, DV7 Field</strong><br/>810 Buena Vista Way, Chula Vista, CA 91910`)}
+        ${subhead("Schedule")}
+        ${grid(
+          ["Day", "Group", "Arrival", "Start"],
+          [
+            ["Monday, December 7", "Girls", "5:10 PM", "5:30 PM"],
+            ["Tuesday, December 8", "Boys", "6:20 PM", "6:45 PM"],
+            ["Wednesday, December 9", "Boys", "5:10 PM", "5:30 PM"],
+          ],
+        )}
+        ${subhead("Age Groups (Boys & Girls)")}
+        ${grid(
+          ["Age Group", "Birth Dates"],
+          [
+            ["U06 & U07", "Aug 1, 2020 – Jul 31, 2022"],
+            ["U08", "Aug 1, 2019 – Jul 31, 2020"],
+            ["U09", "Aug 1, 2018 – Jul 31, 2019"],
+          ],
+        )}
+        ${subhead("Attire & Weather")}
+        ${p(`<strong>Wear:</strong> White shirt, dark bottoms, dark socks. <strong>Tryouts are rain or shine.</strong>`)}
+        ${subhead("How to Complete Registration")}
+        ${p(`You need a <strong>PlayMetrics account</strong> to complete registration.`)}
+        <ol style="margin:0 0 16px;padding-left:20px;font-family:${FONT};font-size:15px;color:${BRAND.midnight};">
+          <li style="margin:0 0 6px;">Click the registration link and create a PlayMetrics account, or log in if you already have one.</li>
+          <li style="margin:0 0 6px;">Add your player to your profile.</li>
+          <li style="margin:0 0 6px;">Enter your player's <strong>correct date of birth</strong> so they're placed in the right age group.</li>
+          <li style="margin:0 0 6px;">Choose the tryout for your player's age group and submit.</li>
+        </ol>
+        ${subhead("Need Help?")}
+        ${p(`If you can't finish registering before tryout day, our staff can help you complete it through your PlayMetrics account at check-in. This slows down check-in for everyone, so please <strong>arrive extra early</strong> if you need help.`)}
+        ${subhead("Coming Later This Season")}
+        ${p(`Tryouts for the middle age groups are in <strong>February</strong>, and tryouts for the older age groups are in <strong>April</strong>.`)}
+        ${p(`If you have any questions, reply to this email or contact us at ${link}.`)}
+        ${p(`Best regards,<br/><strong>Chula Vista FC Staff Administration</strong>`)}`;
+
+  return {
+    subject: "Chula Vista FC Youth Tryouts 2027: Registration Information",
+    html: emailShell({
+      previewText:
+        "Please finish your registration now so check-in on tryout day goes faster.",
       bodyHtml: body,
       reason: "signed up for tryouts",
     }),
