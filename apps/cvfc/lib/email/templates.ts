@@ -185,7 +185,8 @@ export function tryoutParentEmail(data: TryoutParentEmailData): RenderedEmail {
 }
 
 /** Where families finish tryout registration. */
-export const PLAYMETRICS_TRYOUTS_URL = "";
+export const PLAYMETRICS_TRYOUTS_URL =
+  "https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS02OC0xODAxMjk1MTAyfE5HR3hZYVZ3dzlwZ3MwZ1BKREQxZ2RWcnZpZTJPR3RQRzRHSjJONFhRVlU9&program_id=135018";
 
 /** A small email table: a header row, then one row per entry. */
 function grid(head: string[], rows: string[][]): string {
