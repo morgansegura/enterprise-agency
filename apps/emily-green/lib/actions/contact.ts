@@ -3,6 +3,7 @@
 import { esc, sendEmail } from "@/lib/email/send";
 
 import { CONTACT_TO, isEmail, type FormState } from "./types";
+import { isTrapped } from "@/lib/honeypot";
 
 /** Contact form submission → emails Emily. Honeypot + validation guarded. */
 export async function submitContact(
@@ -10,7 +11,7 @@ export async function submitContact(
   formData: FormData,
 ): Promise<FormState> {
   // Honeypot — bots fill hidden fields; silently accept and drop.
-  if (formData.get("company")) return { ok: true, message: "Thanks!" };
+  if (isTrapped(formData)) return { ok: true, message: "Thanks!" };
 
   const firstName = String(formData.get("firstName") ?? "").trim();
   const lastName = String(formData.get("lastName") ?? "").trim();

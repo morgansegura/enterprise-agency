@@ -8,6 +8,7 @@ import { Button } from "@/components/ui";
 import { submitContact } from "@/lib/actions/contact";
 
 import "./contact-form.css";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 
 type FieldProps = {
   id: string;
@@ -53,7 +54,7 @@ export function ContactForm() {
       {/* Honeypot — hidden from users, catches bots. */}
       <input
         type="text"
-        name="company"
+        name={HONEYPOT_FIELD}
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

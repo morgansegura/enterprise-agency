@@ -3,13 +3,14 @@
 import { esc, sendEmail } from "@/lib/email/send";
 
 import { CONTACT_TO, isEmail, type FormState } from "./types";
+import { isTrapped } from "@/lib/honeypot";
 
 /** Footer newsletter signup → notifies Emily of a new subscriber. */
 export async function subscribeNewsletter(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  if (formData.get("company")) return { ok: true, message: "Subscribed!" };
+  if (isTrapped(formData)) return { ok: true, message: "Subscribed!" };
 
   const email = String(formData.get("email") ?? "").trim();
   if (!isEmail(email))

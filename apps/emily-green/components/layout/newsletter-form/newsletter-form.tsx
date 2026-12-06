@@ -9,6 +9,7 @@ import { subscribeNewsletter } from "@/lib/actions/newsletter";
 import { cn } from "@/lib/utils";
 
 import "./newsletter-form.css";
+import { HONEYPOT_FIELD } from "@/lib/honeypot";
 
 /** Footer newsletter signup — email field + "Refer a Friend" submit. */
 export function NewsletterForm({ className }: { className?: string }) {
@@ -36,7 +37,7 @@ export function NewsletterForm({ className }: { className?: string }) {
     >
       <input
         type="text"
-        name="company"
+        name={HONEYPOT_FIELD}
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
