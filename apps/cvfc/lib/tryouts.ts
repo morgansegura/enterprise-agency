@@ -216,9 +216,9 @@ const today = () => new Date().toLocaleDateString("en-CA", { timeZone: ZONE });
 
 /**
  * Whether a player's tryout is up on the site and taking signups: the season
- * is live, it has opened, and its first day hasn't come yet. Everything reads
+ * is live, it has opened, and its first day hasn't ended yet. Everything reads
  * this (the cards, the form, the server, the search data), so a tryout comes
- * down everywhere at once, on its own, the day it happens.
+ * down everywhere at once, on its own, at midnight after its first day.
  */
 export const tryoutOpen = (
   player: TryoutPlayer,
@@ -226,7 +226,7 @@ export const tryoutOpen = (
 ) => {
   const first = sessionFor(player, season)?.days[0]?.date;
   const now = today();
-  return season.live && now >= season.opens && Boolean(first) && now < first!;
+  return season.live && now >= season.opens && Boolean(first) && now <= first!;
 };
 
 /** Whether either tryout is up today. */
