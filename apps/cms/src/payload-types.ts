@@ -486,72 +486,6 @@ export interface Page {
             blockName?: string | null;
             blockType: 'legalSection';
           }
-        | {
-            /**
-             * Small label above the heading, e.g. "Mini Maestros · Fall 2026".
-             */
-            eyebrow?: string | null;
-            heading: string;
-            description?: string | null;
-            startDate: string;
-            /**
-             * After this date the block stops rendering on the site.
-             */
-            endDate: string;
-            /**
-             * Small gold line above the dates, e.g. "Labor Day weekend break".
-             */
-            datelineNote?: string | null;
-            /**
-             * Keep values SHORT — they render at display size. e.g. "6 weeks", "Ages 4–9".
-             */
-            facts?:
-              | {
-                  label: string;
-                  value: string;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * e.g. "$95". Shown as an extra fact while early bird is open.
-             */
-            earlyBirdPrice?: string | null;
-            earlyBirdDeadline?: string | null;
-            divisions?:
-              | {
-                  title: string;
-                  /**
-                   * e.g. "Born 2021–2022".
-                   */
-                  birthYears: string;
-                  id?: string | null;
-                }[]
-              | null;
-            /**
-             * Schedule, venues, what is included, how to register…
-             */
-            columns?:
-              | {
-                  label: string;
-                  items?:
-                    | {
-                        text: string;
-                        id?: string | null;
-                      }[]
-                    | null;
-                  id?: string | null;
-                }[]
-              | null;
-            footnote?: string | null;
-            cta?: {
-              label?: string | null;
-              href?: string | null;
-              newTab?: boolean | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'seasonalProgram';
-          }
       )[]
     | null;
   meta?: {
@@ -1047,6 +981,7 @@ export interface User {
   resetPasswordExpiration?: string | null;
   salt?: string | null;
   hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
   loginAttempts?: number | null;
   lockUntil?: string | null;
   sessions?:
@@ -1177,9 +1112,6 @@ export interface Form {
       )[]
     | null;
   submitButtonLabel?: string | null;
-  /**
-   * Choose whether to display an on-page message or redirect to a different page after they submit the form.
-   */
   confirmationType?: ('message' | 'redirect') | null;
   confirmationMessage?: {
     root: {
@@ -1199,9 +1131,6 @@ export interface Form {
   redirect?: {
     url: string;
   };
-  /**
-   * Send custom emails when the form submits. Use comma separated lists to send the same email to multiple recipients. To reference a value from this form, wrap that field's name with double curly brackets, i.e. {{firstName}}. You can use a wildcard {{*}} to output all data and {{*:table}} to format it as an HTML table in the email.
-   */
   emails?:
     | {
         emailTo?: string | null;
@@ -1210,9 +1139,6 @@ export interface Form {
         replyTo?: string | null;
         emailFrom?: string | null;
         subject: string;
-        /**
-         * Enter the message that should be sent in this email.
-         */
         message?: {
           root: {
             type: string;
@@ -1749,54 +1675,6 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        seasonalProgram?:
-          | T
-          | {
-              eyebrow?: T;
-              heading?: T;
-              description?: T;
-              startDate?: T;
-              endDate?: T;
-              datelineNote?: T;
-              facts?:
-                | T
-                | {
-                    label?: T;
-                    value?: T;
-                    id?: T;
-                  };
-              earlyBirdPrice?: T;
-              earlyBirdDeadline?: T;
-              divisions?:
-                | T
-                | {
-                    title?: T;
-                    birthYears?: T;
-                    id?: T;
-                  };
-              columns?:
-                | T
-                | {
-                    label?: T;
-                    items?:
-                      | T
-                      | {
-                          text?: T;
-                          id?: T;
-                        };
-                    id?: T;
-                  };
-              footnote?: T;
-              cta?:
-                | T
-                | {
-                    label?: T;
-                    href?: T;
-                    newTab?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
       };
   meta?:
     | T
@@ -2069,6 +1947,7 @@ export interface UsersSelect<T extends boolean = true> {
   resetPasswordExpiration?: T;
   salt?: T;
   hash?: T;
+  resetPasswordRequestedAt?: T;
   loginAttempts?: T;
   lockUntil?: T;
   sessions?:
@@ -2392,7 +2271,10 @@ export interface TaskSchedulePublish {
           value: number | Post;
         } | null);
     global?: string | null;
-    user?: (number | null) | User;
+    user?: {
+      relationTo: 'users';
+      value: number | User;
+    } | null;
   };
   output?: unknown;
 }

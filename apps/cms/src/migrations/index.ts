@@ -6,6 +6,7 @@ import * as migration_20260721_120000_signup_notify_emails from './20260721_1200
 import * as migration_20260721_130000_story_timeline_block from './20260721_130000_story_timeline_block'
 import * as migration_20260721_140000_signup_notify_by_gender from './20260721_140000_signup_notify_by_gender'
 import * as migration_20260805_014239_seasonal_program_block from './20260805_014239_seasonal_program_block'
+import * as migration_20261210_195924_payload_3_95_security from './20261210_195924_payload_3_95_security'
 
 export const migrations = [
   {
@@ -47,5 +48,10 @@ export const migrations = [
     up: migration_20260805_014239_seasonal_program_block.up,
     down: migration_20260805_014239_seasonal_program_block.down,
     name: '20260805_014239_seasonal_program_block',
+  },
+  {
+    up: migration_20261210_195924_payload_3_95_security.up,
+    down: migration_20261210_195924_payload_3_95_security.down,
+    name: '20261210_195924_payload_3_95_security',
   },
 ]
