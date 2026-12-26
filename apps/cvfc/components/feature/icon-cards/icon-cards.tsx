@@ -99,9 +99,12 @@ export function IconCards({
           {cards.map((card, index) => {
             const inner = (
               <>
-                <span className="icon-card-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                {/* Decoration: drawn by CSS from data-number, so it isn't read or contrast-checked as text. */}
+                <span
+                  className="icon-card-number"
+                  data-number={String(index + 1).padStart(2, "0")}
+                  aria-hidden="true"
+                />
                 {card.iconToken ? (
                   <div className="icon-card-icon-wrap">
                     <Icon

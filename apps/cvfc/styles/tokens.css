@@ -48,7 +48,11 @@
   --color-midnight: #061c48;
   --color-midnight-bright: #3f456c;
   --color-dusk: #141d45;
-  --color-gold: #a08629;
+  /* Deep enough for gold text and fills on light backgrounds (4.6:1 on the darkest cream). */
+  --color-gold: #806a1f;
+  --color-gold-fill: #806a1f;
+  /* Dark sections set --color-gold to this, where the deeper gold would be too dim. */
+  --color-gold-on-dark: #a08629;
   --color-gold-bright: #b59f59;
   --color-bone: #f7f5ee;
   --color-ink: #0a0e2a;
@@ -64,7 +68,7 @@
   --popover-foreground: oklch(0.145 0 0);
   /* Map the semantic tokens (used by @wf/ui components) onto the brand so the
      shared library renders on-brand here. New sites set these to their palette. */
-  --primary: var(--color-gold);
+  --primary: var(--color-gold-fill);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: var(--color-midnight);
   --secondary-foreground: oklch(0.985 0 0);

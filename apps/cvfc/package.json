@@ -2,6 +2,9 @@
   "name": "cvfc",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "type": "module",
   "scripts": {
     "dev": "next dev -p 4011",

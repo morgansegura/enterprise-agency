@@ -35,7 +35,7 @@
 }
 
 .registration-form-step {
-  @apply flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-(--color-midnight)/40;
+  @apply flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-(--color-midnight)/60;
 }
 
 .registration-form-step:not(:first-child) {
@@ -56,7 +56,7 @@
   @apply text-(--color-midnight)/70;
 }
 .registration-form-step[data-state="done"] .registration-form-step-dot {
-  @apply border-(--color-gold) bg-(--color-gold) text-white;
+  @apply border-(--color-gold) bg-(--color-gold-fill) text-white;
 }
 
 .registration-form-body {
@@ -103,7 +103,7 @@
 }
 
 .registration-form-next {
-  @apply w-full inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-(--color-gold) px-6 py-3 outline-none transition-all;
+  @apply w-full inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-(--color-gold-fill) px-6 py-3 outline-none transition-all;
   @apply font-(family-name:--font-heading) text-sm font-bold uppercase tracking-wider text-white;
   @apply shadow-[0_8px_24px_-12px_rgba(160,134,41,0.7)] hover:-translate-y-px hover:brightness-110;
   @apply focus-visible:ring-2 focus-visible:ring-(--color-gold)/50 focus-visible:ring-offset-2;
@@ -177,7 +177,7 @@
 }
 
 .registration-form-success-icon {
-  @apply inline-flex size-12 items-center justify-center rounded-full bg-(--color-gold) text-xl text-white;
+  @apply inline-flex size-12 items-center justify-center rounded-full bg-(--color-gold-fill) text-xl text-white;
 }
 
 .registration-form-success-title {
@@ -203,7 +203,7 @@
   @apply truncate;
 }
 .registration-form-multiselect-caret {
-  @apply shrink-0 text-xs text-(--color-midnight)/50;
+  @apply shrink-0 text-xs text-(--color-midnight)/60;
 }
 .registration-form-multiselect-content {
   @apply flex w-(--radix-popover-trigger-width) min-w-56 flex-col gap-0.5 rounded-lg border border-(--color-midnight)/15 bg-white p-1.5 shadow-[0_16px_40px_-20px_rgba(6,28,72,0.4)];

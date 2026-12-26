@@ -35,3 +35,8 @@
     }
   }
 }
+
+/* Gold buttons carry white text, so they keep the deep gold inside dark sections too. */
+.button-default {
+  @apply [--color-gold:var(--color-gold-fill)];
+}

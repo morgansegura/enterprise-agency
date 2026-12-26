@@ -7,7 +7,7 @@
 }
 
 .evaluation-cta-trigger[data-variant="default"] {
-  @apply bg-(--color-gold) border-(--color-gold) text-white hover:bg-(--color-gold-bright) hover:border-(--color-gold-bright);
+  @apply bg-(--color-gold-fill) border-(--color-gold) text-white hover:bg-(--color-gold-bright) hover:border-(--color-gold-bright);
 }
 
 .evaluation-cta-trigger[data-variant="secondary"] {
@@ -98,7 +98,7 @@
 }
 
 .evaluation-cta-continue {
-  @apply mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-(--color-gold) px-5 py-3 outline-none transition-all;
+  @apply mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-(--color-gold-fill) px-5 py-3 outline-none transition-all;
   @apply font-(family-name:--font-heading) text-sm font-bold uppercase tracking-wider text-white;
   @apply shadow-[0_8px_24px_-12px_rgba(160,134,41,0.7)];
   @apply hover:brightness-110 hover:-translate-y-px;

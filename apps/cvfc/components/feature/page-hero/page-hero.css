@@ -13,6 +13,7 @@
 }
 
 .page-hero[data-bg="navy"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight)/90;
   .page-hero-title,
   .page-hero-description {

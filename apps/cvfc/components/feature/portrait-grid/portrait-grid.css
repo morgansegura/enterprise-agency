@@ -13,6 +13,7 @@
 }
 
 .portrait-grid[data-bg="midnight"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight) text-white;
 }
 

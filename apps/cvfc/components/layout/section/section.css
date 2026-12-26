@@ -13,10 +13,12 @@
 }
 
 .section[data-bg="midnight"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight) text-white;
 }
 
 .section[data-bg="ink"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-ink) text-white;
 }
 

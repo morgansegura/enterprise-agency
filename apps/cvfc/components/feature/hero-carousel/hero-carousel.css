@@ -74,7 +74,7 @@
 }
 
 .hero-carousel-slide-cta {
-  @apply inline-flex items-center gap-3 rounded-md bg-(--color-gold) px-6 py-3 outline-none transition-all duration-300 ease-out;
+  @apply inline-flex items-center gap-3 rounded-md bg-(--color-gold-fill) px-6 py-3 outline-none transition-all duration-300 ease-out;
   @apply font-(family-name:--font-heading) text-sm font-semibold uppercase tracking-widest text-white;
   @apply shadow-[0_8px_28px_-10px_rgba(160,134,41,0.7)];
   @apply hover:shadow-[0_12px_32px_-8px_rgba(160,134,41,0.85)];

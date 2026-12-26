@@ -136,6 +136,7 @@
 /* ==================== STEPS ==================== */
 
 .evaluations-steps {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply relative bg-(--color-midnight)/90 py-20 text-white md:py-24;
 }
 

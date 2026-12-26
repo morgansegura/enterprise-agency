@@ -223,7 +223,7 @@ export function TryoutsForm({
           <span className="registration-form-eyebrow-rule" aria-hidden="true" />
           U7–U9 Tryouts · {TRYOUT_SEASON.label}
         </p>
-        <h3 className="registration-form-title">Sign up for tryouts</h3>
+        <h2 className="registration-form-title">Sign up for tryouts</h2>
         <p className="registration-form-subtitle">
           For players born {birthRange()}. One player per signup.
         </p>

@@ -211,7 +211,8 @@ function Slide({ slide, index, selectedIndex, shouldLoad }: SlideProps) {
           src={slide.image.src}
           alt={slide.image.alt}
           fill
-          priority={index === 0}
+          preload={index === 0}
+          fetchPriority={index === 0 ? "high" : undefined}
           sizes="100vw"
           className="hero-carousel-slide-image"
         />

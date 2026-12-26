@@ -32,7 +32,7 @@
 }
 
 .donate-embed-choice[data-cadence="monthly"] {
-  @apply border-(--color-gold) bg-(--color-gold) text-white;
+  @apply border-(--color-gold) bg-(--color-gold-fill) text-white;
   @apply hover:border-(--color-gold-bright) hover:bg-(--color-gold-bright);
 }
 

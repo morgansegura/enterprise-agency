@@ -18,6 +18,7 @@
 }
 
 .brand-asset-panel[data-surface="dark"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight);
 }
 

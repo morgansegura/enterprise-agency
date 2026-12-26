@@ -5,7 +5,7 @@
   @apply text-sm text-(--color-midnight);
   @apply hover:border-(--color-gold)/50;
   @apply focus-visible:border-(--color-gold) focus-visible:ring-2 focus-visible:ring-(--color-gold)/30;
-  @apply data-[placeholder]:text-(--color-midnight)/50;
+  @apply data-[placeholder]:text-(--color-midnight)/60;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 

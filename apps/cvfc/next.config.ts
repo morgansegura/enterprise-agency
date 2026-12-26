@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     // ~13 render-blocking <link> chunks. Removes the critical-path CSS requests
     // (and the fonts chained behind them) that were delaying mobile LCP paint.
     inlineCss: true,
+    optimizePackageImports: ["@wf/ui"],
   },
   images: {
     // Modern formats first — smaller payloads, better LCP.

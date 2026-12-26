@@ -290,7 +290,7 @@ export function RegistrationForm({
           <span className="registration-form-eyebrow-rule" aria-hidden="true" />
           Request an Evaluation
         </p>
-        <h3 className="registration-form-title">Tell us about your player</h3>
+        <h2 className="registration-form-title">Tell us about your player</h2>
         <p className="registration-form-subtitle">
           A coach will follow up within 48 hours — finish whenever you can, your
           time is valuable.

@@ -61,6 +61,7 @@
 
 .icon-card-number {
   @apply absolute z-2 bg-white p-2 rounded-full right-3 top-3 font-(family-name:--font-heading) text-5xl font-bold leading-none tracking-tight text-(--color-gold-bright)/35 tabular-nums;
+  @apply before:content-[attr(data-number)];
 }
 
 .icon-card-icon-wrap {

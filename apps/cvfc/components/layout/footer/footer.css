@@ -1,6 +1,7 @@
 @reference "tailwindcss";
 
 .footer {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply relative bg-(--color-ink);
 
   .nav-row {

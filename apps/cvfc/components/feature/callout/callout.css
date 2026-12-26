@@ -5,6 +5,7 @@
 }
 
 .callout[data-variant="midnight"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight) text-white;
   @apply bg-linear-to-bl from-(--color-midnight-bright) via-(--color-midnight) to-(--color-midnight-bright);
 }

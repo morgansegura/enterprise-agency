@@ -5,6 +5,7 @@
 }
 
 .stat-band[data-variant="midnight"] {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply bg-(--color-midnight)/95 text-white;
 }
 
@@ -110,7 +111,7 @@
 }
 
 .stat-band[data-variant="midnight"] .stat-band-highlight-tag {
-  @apply bg-(--color-gold) text-white;
+  @apply bg-(--color-gold-fill) text-white;
 }
 
 .stat-band[data-variant="bone"] .stat-band-highlight-tag {

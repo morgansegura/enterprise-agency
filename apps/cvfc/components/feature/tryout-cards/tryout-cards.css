@@ -50,6 +50,7 @@
 }
 
 .tryout-card:nth-child(2) {
+  @apply [--color-gold:var(--color-gold-on-dark)];
   @apply before:bg-(--color-midnight);
 }
 
