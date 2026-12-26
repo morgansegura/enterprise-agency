@@ -11,6 +11,7 @@ export async function LinkPolicyScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || LINK_POLICY.title}
+      path="/link-policy"
       lastUpdated={LINK_POLICY.lastUpdated}
       intro={LINK_POLICY.intro}
       sections={legalSectionsFromPage(page) ?? LINK_POLICY.sections}

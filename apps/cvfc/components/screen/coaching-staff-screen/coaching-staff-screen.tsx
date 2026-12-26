@@ -1,3 +1,4 @@
+import { breadcrumbSchema } from "@/lib/schema";
 import Link from "next/link";
 
 import { Button } from "@/components/ui";
@@ -52,6 +53,13 @@ export async function CoachingStaffScreen({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Coaching Staff", path: "/about/coaching-staff" },
+        ])}
+      />
       <main className={cn("coaching-staff-screen", className)}>
         <PageHero
           eyebrow={hero?.eyebrow || "Coaching Staff"}

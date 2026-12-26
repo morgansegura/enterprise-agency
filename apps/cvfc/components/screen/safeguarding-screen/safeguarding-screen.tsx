@@ -11,6 +11,7 @@ export async function SafeguardingScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || SAFEGUARDING.title}
+      path="/safeguarding"
       lastUpdated={SAFEGUARDING.lastUpdated}
       intro={SAFEGUARDING.intro}
       sections={legalSectionsFromPage(page) ?? SAFEGUARDING.sections}

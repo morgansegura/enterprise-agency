@@ -1,3 +1,5 @@
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/json-ld";
 import { EvaluationCTA } from "@/components/feature/evaluation-cta";
 import { IconCards } from "@/components/feature/icon-cards";
 import { PageHero } from "@/components/feature/page-hero";
@@ -16,6 +18,12 @@ export function AreasScreen() {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Areas We Serve", path: "/areas" },
+        ])}
+      />
       <PageHero
         eyebrow="Where we play"
         heading="Youth soccer across the South Bay."

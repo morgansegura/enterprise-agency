@@ -1,3 +1,5 @@
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 
 import { Section } from "@/components/layout";
@@ -108,6 +110,13 @@ export async function FacilitiesScreen() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Facilities", path: "/about/facilities" },
+        ])}
+      />
       <main>
         <PageHero
           eyebrow={hero?.eyebrow || "Facilities"}

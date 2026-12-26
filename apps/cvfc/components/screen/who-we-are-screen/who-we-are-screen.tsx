@@ -1,3 +1,5 @@
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 
 import { Section } from "@/components/layout";
@@ -19,6 +21,13 @@ export async function WhoWeAreScreen() {
   const page = await getPage("about/who-we-are");
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Who We Are", path: "/about/who-we-are" },
+        ])}
+      />
       <main>
         {page?.layout?.length ? (
           <Blocks page={page} />

@@ -11,6 +11,7 @@ export async function TermsOfServiceScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || TERMS_OF_SERVICE.title}
+      path="/terms-of-service"
       lastUpdated={TERMS_OF_SERVICE.lastUpdated}
       intro={TERMS_OF_SERVICE.intro}
       sections={legalSectionsFromPage(page) ?? TERMS_OF_SERVICE.sections}

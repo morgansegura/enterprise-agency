@@ -11,6 +11,7 @@ export async function DonorPrivacyScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || DONOR_PRIVACY.title}
+      path="/donor-privacy"
       lastUpdated={DONOR_PRIVACY.lastUpdated}
       intro={DONOR_PRIVACY.intro}
       sections={legalSectionsFromPage(page) ?? DONOR_PRIVACY.sections}

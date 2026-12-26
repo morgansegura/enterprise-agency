@@ -11,6 +11,7 @@ export async function TransparencyScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || TRANSPARENCY.title}
+      path="/transparency"
       lastUpdated={TRANSPARENCY.lastUpdated}
       intro={TRANSPARENCY.intro}
       sections={legalSectionsFromPage(page) ?? TRANSPARENCY.sections}

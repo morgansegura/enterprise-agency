@@ -1,3 +1,5 @@
+import { breadcrumbSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Section } from "@/components/layout";
 import { Callout } from "@/components/feature/callout";
 import { EvaluationCTA } from "@/components/feature/evaluation-cta";
@@ -34,6 +36,13 @@ export async function TestimonialsScreen() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Testimonials", path: "/about/testimonials" },
+        ])}
+      />
       <main>
         <PageHero
           eyebrow={hero?.eyebrow || "Voices"}

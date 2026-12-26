@@ -1,3 +1,4 @@
+import { breadcrumbSchema } from "@/lib/schema";
 import Link from "next/link";
 
 import { Section } from "@/components/layout";
@@ -49,6 +50,13 @@ export async function AdministratorsScreen() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+          { name: "Administrators", path: "/about/administrators" },
+        ])}
+      />
       <main>
         <Section bg="white" size="hero">
           <Heading

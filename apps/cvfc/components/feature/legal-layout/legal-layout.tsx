@@ -1,5 +1,7 @@
 import { Section } from "@/components/layout";
 import { Heading } from "@/components/feature/heading";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +18,8 @@ type LegalLayoutProps = {
   /** Hero eyebrow — CMS-overridable; defaults to "Legal". */
   eyebrow?: string;
   title: string;
+  /** The page's own path, for its breadcrumb. */
+  path: string;
   /** ISO date or display string like "April 2026". */
   lastUpdated: string;
   /** Optional intro paragraph above the sections. */
@@ -27,12 +31,19 @@ export function LegalLayout({
   className,
   eyebrow = "Legal",
   title,
+  path,
   lastUpdated,
   intro,
   sections,
 }: LegalLayoutProps) {
   return (
     <main className={cn("legal-layout", className)}>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: title, path },
+        ])}
+      />
       <Section
         bg="white"
         size="hero"

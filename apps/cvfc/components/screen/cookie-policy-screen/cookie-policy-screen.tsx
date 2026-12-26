@@ -11,6 +11,7 @@ export async function CookiePolicyScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || COOKIE_POLICY.title}
+      path="/cookie-policy"
       lastUpdated={COOKIE_POLICY.lastUpdated}
       intro={COOKIE_POLICY.intro}
       sections={legalSectionsFromPage(page) ?? COOKIE_POLICY.sections}

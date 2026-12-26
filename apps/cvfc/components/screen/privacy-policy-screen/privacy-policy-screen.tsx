@@ -11,6 +11,7 @@ export async function PrivacyPolicyScreen() {
     <LegalLayout
       eyebrow={hero?.eyebrow || "Legal"}
       title={hero?.heading || PRIVACY_POLICY.title}
+      path="/privacy-policy"
       lastUpdated={PRIVACY_POLICY.lastUpdated}
       intro={PRIVACY_POLICY.intro}
       sections={legalSectionsFromPage(page) ?? PRIVACY_POLICY.sections}
