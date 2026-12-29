@@ -462,36 +462,34 @@ export function RegistrationForm({
             </div>
           </div>
 
-          <div className="registration-form-field">
-            <label htmlFor="rf-league" className="registration-form-label">
-              Prior league / level{" "}
-              <span className="registration-form-optional">(optional)</span>
-            </label>
-            <Select
-              value={draft.priorLeagueLevel || undefined}
-              onValueChange={(value) => set("priorLeagueLevel", value || "")}
-              disabled={!draft.gender}
-            >
-              <SelectTrigger
-                id="rf-league"
-                className="registration-form-select"
-                aria-label="Prior league / level"
+          {/* Levels depend on the pathway, so the field waits for one (a greyed-out select drew dead clicks). */}
+          {draft.gender ? (
+            <div className="registration-form-field">
+              <label htmlFor="rf-league" className="registration-form-label">
+                Prior league / level{" "}
+                <span className="registration-form-optional">(optional)</span>
+              </label>
+              <Select
+                value={draft.priorLeagueLevel || undefined}
+                onValueChange={(value) => set("priorLeagueLevel", value || "")}
               >
-                <SelectValue
-                  placeholder={
-                    draft.gender ? "Select level…" : "Choose a pathway first…"
-                  }
-                />
-              </SelectTrigger>
-              <SelectContent>
-                {levelOptions.map((lvl) => (
-                  <SelectItem key={lvl} value={lvl}>
-                    {lvl}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+                <SelectTrigger
+                  id="rf-league"
+                  className="registration-form-select"
+                  aria-label="Prior league / level"
+                >
+                  <SelectValue placeholder="Select level…" />
+                </SelectTrigger>
+                <SelectContent>
+                  {levelOptions.map((lvl) => (
+                    <SelectItem key={lvl} value={lvl}>
+                      {lvl}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          ) : null}
 
           {error ? (
             <p className="registration-form-error" role="alert">
