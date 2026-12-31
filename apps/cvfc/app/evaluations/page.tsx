@@ -5,7 +5,7 @@ import { EvaluationsScreen } from "@/components/screen/evaluations-screen";
 export const metadata: Metadata = {
   title: "Youth Soccer Tryouts in San Diego",
   description:
-    "Free youth soccer tryouts and year-round evaluations at Chula Vista FC — South Bay San Diego's most affordable MLS NEXT and Elite Academy club. Choose your pathway and birth year. Coaches respond within 48 hours.",
+    "Free youth soccer tryouts and year-round evaluations at Chula Vista FC, South Bay San Diego's most affordable MLS NEXT and Elite Academy club. Choose your pathway and birth year. Coaches respond within 48 hours.",
   keywords: [
     "youth soccer tryouts San Diego",
     "Chula Vista FC tryouts",
@@ -19,18 +19,17 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/evaluations" },
   openGraph: {
-    title:
-      "Youth Soccer Tryouts in San Diego — Year-Round Evaluations · Chula Vista FC",
+    title: "Youth Soccer Tryouts in San Diego: Year-Round Evaluations",
     description:
-      "Free tryouts and year-round evaluations. MLS NEXT, Elite Academy, DPL, NPL pathways. Coaches respond within 48 hours.",
+      "Free tryouts and year-round evaluations for MLS NEXT, Elite Academy, DPL and NPL. A coach responds within 48 hours.",
     url: "/evaluations",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Youth Soccer Tryouts in San Diego — Chula Vista FC Evaluations",
+    title: "Youth Soccer Tryouts in San Diego: Chula Vista FC Evaluations",
     description:
-      "Free, year-round youth soccer tryouts. MLS NEXT, Elite Academy, ECNL, DPL, NPL pathways. A coach responds within 48 hours.",
+      "Free, year-round youth soccer tryouts for MLS NEXT, Elite Academy, DPL and NPL. A coach responds within 48 hours.",
   },
 };
 

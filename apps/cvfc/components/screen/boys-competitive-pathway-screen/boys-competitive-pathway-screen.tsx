@@ -2,11 +2,12 @@ import Link from "next/link";
 
 import { Section } from "@/components/layout";
 import { JsonLd } from "@/components/seo";
-import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/schema";
 import { Button } from "@/components/ui";
 import { Icon } from "@/components/icon";
 import { Callout } from "@/components/feature/callout";
 import { EvaluationCTA } from "@/components/feature/evaluation-cta";
+import { FaqSection } from "@/components/feature/faq-section";
 import { Heading } from "@/components/feature/heading";
 import { IconCards } from "@/components/feature/icon-cards";
 import { MediaSplit } from "@/components/feature/media-split";
@@ -15,6 +16,7 @@ import { Blocks } from "@/components/blocks";
 import { TryoutCards } from "@/components/feature/tryout-cards";
 import { tryoutsOpen } from "@/lib/tryouts";
 import { getPage } from "@/lib/cms";
+import { BOYS_PATHWAY_FAQS } from "@/data/pathway-faqs";
 
 export async function BoysCompetitivePathwayScreen() {
   const page = await getPage("programs/boys-competitive-pathway");
@@ -25,6 +27,18 @@ export async function BoysCompetitivePathwayScreen() {
       background="white"
     />
   ) : null;
+  const faq = (
+    <FaqSection
+      heading="Boys pathway questions."
+      description="What parents ask most about the boys competitive pathway at Chula Vista FC."
+      entries={BOYS_PATHWAY_FAQS}
+      ctaLabel="See all FAQs"
+    />
+  );
+  const layout = page?.layout ?? [];
+  // The FAQ sits above the closing call to action.
+  const closing =
+    layout.length > 1 && layout.at(-1)?.blockType === "callout" ? 1 : 0;
 
   return (
     <>
@@ -47,13 +61,16 @@ export async function BoysCompetitivePathwayScreen() {
           audienceAge: "10-19",
         })}
       />
+      <JsonLd data={faqPageSchema(BOYS_PATHWAY_FAQS)} />
       <main>
-        {page?.layout?.length ? (
+        {layout.length ? (
           // The tryout card sits right under the page's hero block.
           <>
-            <Blocks layout={page.layout.slice(0, 1)} />
+            <Blocks layout={layout.slice(0, 1)} />
             {tryouts}
-            <Blocks layout={page.layout.slice(1)} />
+            <Blocks layout={layout.slice(1, layout.length - closing)} />
+            {faq}
+            {closing ? <Blocks layout={layout.slice(-1)} /> : null}
           </>
         ) : (
           <>
@@ -320,6 +337,8 @@ export async function BoysCompetitivePathwayScreen() {
                 </Button>
               </div>
             </Section>
+
+            {faq}
 
             <Callout
               eyebrow="Take the Step"

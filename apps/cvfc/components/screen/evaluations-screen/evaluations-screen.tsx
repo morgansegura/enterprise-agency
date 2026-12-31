@@ -113,7 +113,7 @@ export async function EvaluationsScreen({ className }: EvaluationsScreenProps) {
     "@type": "WebPage",
     "@id": `${siteConfig.url}/evaluations#webpage`,
     url: `${siteConfig.url}/evaluations`,
-    name: "Tryouts & Evaluations — Chula Vista FC",
+    name: "Tryouts & Evaluations at Chula Vista FC",
     description:
       "Chula Vista FC accepts player evaluations year-round and runs seasonal tryouts each spring. Find your fit by pathway and birth year.",
     inLanguage: "en-US",
@@ -134,7 +134,7 @@ export async function EvaluationsScreen({ className }: EvaluationsScreenProps) {
     serviceType: "Youth soccer tryout and player evaluation",
     name: "Youth Soccer Tryouts & Evaluations",
     description:
-      "Free, year-round youth soccer tryouts and player evaluations for boys and girls (U6–U19) across MLS NEXT, Elite Academy, ECNL, DPL, NPL, and SoCal Flight pathways in South Bay San Diego.",
+      "Free, year-round youth soccer tryouts and player evaluations for boys and girls (U6–U19) across MLS NEXT, Elite Academy, DPL, NPL, and SoCal Flight pathways in South Bay San Diego.",
     provider: { "@id": `${siteConfig.url}#organization` },
     areaServed: [
       { "@type": "City", name: "Chula Vista" },
@@ -161,7 +161,7 @@ export async function EvaluationsScreen({ className }: EvaluationsScreenProps) {
     "@type": "HowTo",
     name: "How to request a Chula Vista FC tryout or evaluation",
     description:
-      "Three steps to request a youth soccer evaluation at Chula Vista FC — a coach responds within 48 hours.",
+      "Three steps to request a youth soccer evaluation at Chula Vista FC. A coach responds within 48 hours.",
     totalTime: "PT5M",
     step: STEPS.map((s, i) => ({
       "@type": "HowToStep",

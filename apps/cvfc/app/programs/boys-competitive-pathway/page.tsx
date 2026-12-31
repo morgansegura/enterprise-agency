@@ -7,9 +7,9 @@ export function generateMetadata(): Promise<Metadata> {
   return metadataForPage({
     slug: "programs/boys-competitive-pathway",
     path: "/programs/boys-competitive-pathway",
-    title: "Boys Competitive Pathway — MLS NEXT, Elite Academy & SoCal Flight",
+    title: "Boys MLS NEXT and Elite Academy Soccer in San Diego",
     description:
-      "Chula Vista FC's boys competitive pathway: MLS NEXT, MLS NEXT Academy, Elite Academy, EA II, and SoCal Flight. Birth years 2007–2013. The South Bay's most direct path to college recruiting and MLS academies.",
+      "Boys club soccer in Chula Vista from U10 to U19: MLS NEXT, Elite Academy, EA II and SoCal Flight, with alumni in MLS and Liga MX. Free evaluations year-round.",
   });
 }
 

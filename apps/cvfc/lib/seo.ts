@@ -10,6 +10,13 @@ export function absoluteUrl(path: string): string {
 const trimmed = (v: unknown): string | undefined =>
   typeof v === "string" && v.trim() !== "" ? v.trim() : undefined;
 
+// The layout's title template adds the club name, so a CMS title that ends with it would show it twice.
+const brandSuffix = new RegExp(
+  `\\s*[\u2014\u2013|:-]\\s*${site.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+);
+const withoutBrand = (v: string | undefined) =>
+  v?.replace(brandSuffix, "") || v;
+
 type PageMetaInput = {
   title: string;
   description?: string;
@@ -81,7 +88,7 @@ export async function metadataForPage({
   const page = await getPage(slug);
   const meta = page?.meta ?? undefined;
 
-  const finalTitle = trimmed(meta?.title) ?? title;
+  const finalTitle = withoutBrand(trimmed(meta?.title) ?? title) ?? title;
   const finalDescription = trimmed(meta?.description) ?? description ?? "";
   const url = absoluteUrl(path);
   const cmsImage = mediaUrl(meta?.image);
